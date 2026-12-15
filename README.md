@@ -1,55 +1,97 @@
-# Zenin
+<div align="center">
+  <h1>Zenin</h1>
+</div>
 
-Zenin is a local-first Raycast extension for preparing a Mac for a meeting and restoring the audio setup afterward. Profiles and session state stay in Raycast's local extension storage. Zenin does not record audio/video, upload data, or require an account.
+<p align="center">
+  <samp>
+    Local-first Raycast tools for setting up meetings and safely restoring your Mac afterward.
+    <br />Profiles and session state stay on your device. No recording, uploads, or account required.
+  </samp>
+</p>
 
-## Requirements
+<p align="center">
+  <samp>
+    <a href="#features">features</a> &nbsp;•&nbsp;
+    <a href="#getting-started">getting started</a> &nbsp;•&nbsp;
+    <a href="ZENIN.md">development notes</a>
+  </samp>
+</p>
 
-- macOS 13 or newer
-- Raycast with its current extension runtime
-- Node.js and npm to build the extension
-- Swift 5.9+ and Xcode Command Line Tools to build the optional native helper from source
+<p align="center">
+  <img src="https://img.shields.io/badge/Raycast-FF6363?style=for-the-badge" alt="Raycast" />
+  <img src="https://img.shields.io/badge/macOS-6E6E73?style=for-the-badge" alt="macOS" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Swift-F05138?style=for-the-badge" alt="Swift" />
+  <img src="https://img.shields.io/badge/License-MIT-687078?style=for-the-badge" alt="MIT license" />
+</p>
 
-## Develop
+## ᴛʜᴇ ᴡᴏʀᴋꜰʟᴏᴡ
 
-1. Run `npm install`.
-2. Build the helper with `npm run build:helper`.
-3. In Raycast, run `npm run dev` from this directory to load the extension.
-4. If you place the helper elsewhere, set its full path in Zenin's extension preferences.
+<table>
+  <tr>
+    <td valign="top" width="70%">
 
-The helper source is in `native/ZeninHelper`. It uses Core Audio, AppKit, AVFoundation and the macOS Shortcuts CLI. The helper communicates through a versioned JSON envelope and is always invoked with an executable path plus an argument array; profile values are never evaluated as shell text.
+<p><samp><b>› PREPARE</b></samp></p>
+
+Choose a profile to switch audio devices, adjust supported output volume, open a meeting app or link, and optionally run a Focus Shortcut.
+
+<p><samp><b>› STAY IN CONTROL</b></samp></p>
+
+Zenin records verified changes in a local session snapshot. It never ends a call or restores settings automatically when a reminder expires.
+
+<p><samp><b>› RESTORE SAFELY</b></samp></p>
+
+Before restoring, Zenin checks whether a value still matches what it changed. If something changed during the meeting, it shows a conflict for you to review.
+
+    </td>
+    <td align="center" valign="middle" width="30%">
+      <img src="assets/extension-icon.png" width="180" alt="Zenin extension icon" />
+    </td>
+  </tr>
+</table>
 
 ## Features
 
-- Create, edit, duplicate, select, import and export local meeting profiles.
+- Create, edit, duplicate, select, import, and export local meeting profiles.
 - Inspect connected audio devices and current defaults; switch input/output and set output volume when a device exposes a writable property.
-- Start an app by bundle identifier, open HTTP(S) meeting links and optionally run a user-created Focus Shortcut.
+- Start an app by bundle identifier, open HTTP(S) meeting links, and optionally run a user-created Focus Shortcut.
 - Snapshot state before applying actions, persist verified changes, and compare current values with Zenin's applied values before restoring.
-- Show safe restore conflicts and require an explicit choice before overwriting a changed value.
-- Inspect camera device names without starting capture; open macOS privacy settings.
-- Set an optional per-profile meeting reminder. The dashboard shows a countdown and a toast when it reaches zero while the dashboard is open; it never ends the call or restores settings automatically.
-- Hide only explicitly selected apps that were visible and running when a session started. Because macOS does not expose who hid an app, Zenin leaves it hidden on restore until you explicitly review that conflict.
+- Review restore conflicts and explicitly choose before overwriting a changed value.
+- Inspect camera device names without starting capture and open macOS privacy settings.
+- Set an optional per-profile reminder. The dashboard shows a countdown and a toast at zero while open.
+- Hide explicitly selected apps that were visible and running when a session started. Review before showing a hidden app again.
 
-## Focus Shortcuts
+## Getting started
 
-Create a Start Shortcut in Apple's Shortcuts app (for example, `Zenin - Start Meeting Focus`) that sets your chosen Focus. Add it as an optional profile action. Set the matching end Shortcut in Zenin preferences. Shortcuts are user-authored and may not restore the exact Focus that was active before the meeting, so Zenin does not claim Focus restoration is exact.
+### Requirements
 
-## Capability limits
+- macOS 13 or newer
+- Raycast with its current extension runtime
+- Node.js and npm
+- Swift 5.9+ and Xcode Command Line Tools to build the optional native helper
+
+### Run locally
+
+1. Install dependencies with `npm install`.
+2. Build the helper with `npm run build:helper`.
+3. Run `npm run dev` from this directory to load the extension in Raycast.
+4. If the helper is elsewhere, set its full path in Zenin's extension preferences.
+
+The helper source is in [`native/ZeninHelper`](native/ZeninHelper). It uses Core Audio, AppKit, AVFoundation, and the macOS Shortcuts CLI. The helper communicates through a versioned JSON envelope and is invoked with an executable path and argument array; profile values are never evaluated as shell text.
+
+## ꜰᴏᴄᴜꜱ ꜱʜᴏʀᴛᴄᴜᴛꜱ
+
+Create a Start Shortcut in Apple's Shortcuts app (for example, `Zenin - Start Meeting Focus`) that sets your chosen Focus. Add it as an optional profile action, then set the matching end Shortcut in Zenin preferences. Shortcuts are user-authored and may not restore the exact Focus that was active before the meeting, so Zenin does not claim exact Focus restoration.
+
+## ʟɪᴍɪᴛꜱ & ʀᴇᴄᴏᴠᴇʀʏ
 
 - Core Audio devices differ. Volume is shown and changed only when the selected device reports a readable/writable output-volume property.
 - Camera inventory is discovery only. Zenin cannot switch the global camera used by other apps.
-- Focus is changed only through a user-configured Shortcut.
-- App hide/unhide uses `NSRunningApplication` and may be restricted by macOS or the host process. Restore asks before showing a hidden app because Zenin cannot distinguish its own hide from a later user hide.
-- Raycast is not a precise scheduler. Reminder toasts require the dashboard to remain open; the optional menu-bar status command is deferred until its lifecycle can be validated in Raycast.
-- Hardware behavior has not been validated on representative Intel and Apple Silicon device matrices in this development environment. See `ZENIN.md` before relying on it for a meeting.
+- App hide/unhide may be restricted by macOS or the host process. Restore asks before showing a hidden app because macOS does not report who hid it.
+- Reminder toasts require the dashboard to remain open; Raycast is not a precise scheduler.
+- Profiles, the active session, and the most recent 20 completed sessions are stored using Raycast `LocalStorage`. An interrupted session remains available for review; Zenin never silently restores after a restart.
+- Hardware behavior has not been validated on representative Intel and Apple Silicon device matrices. Review [`ZENIN.md`](ZENIN.md) before relying on it for a meeting.
 
-## Data and recovery
+## ʟɪᴄᴇɴꜱᴇ
 
-Profiles, the active session, and the most recent 20 completed sessions are stored using Raycast `LocalStorage`. An interrupted `applying`, `active`, or `restoring` session remains available for review; Zenin never silently restores after a restart. If the helper cannot read current state, restore is not guessed.
-
-## Project status
-
-Phase 1 and the non-conditional Phase 2 capabilities are implemented in source. The optional meeting reminder is dashboard-scoped; the menu-bar feature is deferred pending lifecycle validation. Public beta readiness still depends on installing dependencies, building the extension, testing it inside Raycast, and running the hardware matrix described in `ZENIN.md`.
-
-## License
-
-MIT. See `LICENSE`.
+MIT. See [`LICENSE`](LICENSE).
