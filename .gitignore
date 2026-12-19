@@ -1,5 +1,6 @@
 # Node.js / Raycast
 node_modules/
+raycast-env.d.ts
 dist/
 build/
 coverage/

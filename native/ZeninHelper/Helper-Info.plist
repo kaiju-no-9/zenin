@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>com.zenin.helper</string>
+  <key>CFBundleName</key><string>Zenin Helper</string>
+  <key>NSCalendarsFullAccessUsageDescription</key><string>Zenin reads upcoming events to show meeting links you can choose to open.</string>
+  <key>NSCalendarsUsageDescription</key><string>Zenin reads upcoming events to show meeting links you can choose to open.</string>
+  <key>NSMicrophoneUsageDescription</key><string>Zenin uses the microphone only while you run a live level test. Audio is not saved.</string>
+  <key>NSCameraUsageDescription</key><string>Zenin displays a live camera preview only while you run a camera test. Video is not saved.</string>
+</dict>
+</plist>

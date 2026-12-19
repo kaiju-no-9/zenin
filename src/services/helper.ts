@@ -1,14 +1,14 @@
 import { getPreferenceValues } from "@raycast/api";
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
 import { AudioDevice } from "../domain/model";
 
 const run = promisify(execFile);
 type Envelope<T> = { protocolVersion: 1; ok: true; data: T } | { protocolVersion: 1; ok: false; error: { code: string; message: string; retryable?: boolean } };
-const helperPath = () => getPreferenceValues<{ helperPath?: string }>().helperPath?.trim() || `${process.cwd()}/native/ZeninHelper/.build/release/zenin-helper`;
+export const helperPath = () => getPreferenceValues<{ helperPath?: string }>().helperPath?.trim() || `${process.cwd()}/native/ZeninHelper/.build/release/zenin-helper`;
 export async function call<T>(...args: string[]): Promise<T> {
   let stdout: string;
-  try { ({ stdout } = await run(helperPath(), ["--json", ...args], { timeout: 15_000, maxBuffer: 2_000_000, encoding: "utf8" })); }
+  try { ({ stdout } = await run(helperPath(), ["--json", ...args], { timeout: args[0] === "calendar" && args[1] === "request" ? 300_000 : 15_000, maxBuffer: 2_000_000, encoding: "utf8" })); }
   catch (error) {
     const code = typeof error === "object" && error !== null && "code" in error ? String((error as { code: unknown }).code) : "";
     if (code === "ENOENT") throw new Error("Zenin's native helper is missing. Build it with npm run build:helper and set its path in extension preferences.");
@@ -40,3 +40,15 @@ export const listCameras = () => call<Array<{ id: string; name: string }>>("came
 export const openPrivacy = (pane: string) => call<{ opened: boolean }>("system", "open-privacy-settings", "--pane", pane);
 export const runShortcut = (name: string) => call<{ name: string }>("shortcuts", "run", "--name", name);
 export const openURL = (url: string) => call<{ opened: boolean }>("url", "open", "--value", url);
+export type CalendarStatus = "authorized" | "notDetermined" | "denied" | "restricted" | "writeOnly" | "unknown";
+export type CalendarMeeting = { title: string; start: string; url: string };
+export const calendarStatus = () => call<{ status: CalendarStatus }>("calendar", "status");
+export const requestCalendar = () => call<{ status: CalendarStatus }>("calendar", "request");
+export const listMeetings = () => call<CalendarMeeting[]>("calendar", "list");
+export function openDeviceTest(kind: "microphone" | "camera"): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(helperPath(), ["--interactive", kind], { detached: true, stdio: "ignore" });
+    child.once("error", reject);
+    child.once("spawn", () => { child.unref(); resolve(); });
+  });
+}

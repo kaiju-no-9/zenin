@@ -83,6 +83,14 @@ The helper source is in [`native/ZeninHelper`](native/ZeninHelper). It uses Core
 
 Create a Start Shortcut in Apple's Shortcuts app (for example, `Zenin - Start Meeting Focus`) that sets your chosen Focus. Add it as an optional profile action, then set the matching end Shortcut in Zenin preferences. Shortcuts are user-authored and may not restore the exact Focus that was active before the meeting, so Zenin does not claim exact Focus restoration.
 
+## Optional integrations
+
+Open **Upcoming Meetings** to enable calendar browsing. macOS may request full calendar access because EventKit requires it to read events. Zenin reads upcoming events for the next 48 hours and displays supported Zoom, Google Meet and Teams links. It opens a link only when you select it. Event details are not saved or uploaded. Disable browsing in the command to stop reads, and use System Settings to revoke permission.
+
+Open **Check Meeting Devices** and choose a microphone test or camera preview. macOS requests access on first use. A separate visible window shows the live level or preview. Close that window to stop capture. Zenin does not save or transmit test media. Device access depends on macOS identifying the built helper correctly.
+
+Meeting link adapters recognize the supported providers' HTTPS join links and preserve their invitation parameters. Links open through macOS so the browser or installed meeting app can handle them. Zenin does not provide a universal mute control.
+
 ## ʟɪᴍɪᴛꜱ & ʀᴇᴄᴏᴠᴇʀʏ
 
 - Core Audio devices differ. Volume is shown and changed only when the selected device reports a readable/writable output-volume property.

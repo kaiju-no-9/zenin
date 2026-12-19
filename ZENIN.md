@@ -16,8 +16,18 @@
 | Global camera selection | Not implemented | Not available through a universal public API |
 | Background timer/reminder | Not implemented | Raycast refresh is not a precise scheduler |
 | Menu-bar status | Not implemented | Deferred pending lifecycle validation |
+| Calendar browsing | EventKit, explicit opt in | Reads supported meeting links in the next 48 hours without storing events |
+| Device checks | Visible AVFoundation preview or audio level window | Starts on request and stops when the window closes |
+| Meeting link adapters | Zoom, Google Meet and Teams HTTPS links | Opens the original link through macOS on request |
+| LaunchAgent | Not implemented | The dashboard reminder does not require a background process |
 
 This is a source-level matrix, not a claim that the hardware test plan has passed.
+
+## Optional permissions
+
+Calendar browsing asks for access only after the user enables it. EventKit requires full event access for reading on current macOS versions. Zenin reads titles, start times and supported meeting links. Disabling browsing stops further reads. Permission can be revoked in System Settings.
+
+Microphone and camera access are requested only when the user starts a device check. The visible test window stops capture when closed. The helper does not save or transmit test media. Verify permission prompts, denial and window closure in the installed Raycast environment on each supported macOS version.
 
 ## Manual validation before public beta
 
