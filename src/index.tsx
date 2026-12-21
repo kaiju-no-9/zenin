@@ -1,5 +1,6 @@
 import { Action, ActionPanel, Icon, List, Toast, open, showToast } from "@raycast/api";
 import { useEffect, useRef, useState } from "react";
+import { clearInterval, setInterval } from "node:timers";
 import { AudioDevice, Profile, Session } from "./domain/model";
 import { listAudio, listCameras, openPrivacy } from "./services/helper";
 import { getProfiles, getSession } from "./services/store";

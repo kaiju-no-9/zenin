@@ -1,3 +1,5 @@
+import { URL } from "node:url";
+
 export type Action =
   | { id: string; type: "setAudioOutput" | "setAudioInput"; deviceId: string; required: boolean; enabled: boolean }
   | { id: string; type: "setOutputVolume"; percent: number; required: boolean; enabled: boolean }

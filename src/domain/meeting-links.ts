@@ -1,3 +1,5 @@
+import { URL } from "node:url";
+
 export type MeetingProvider = "Zoom" | "Google Meet" | "Microsoft Teams";
 
 /** Recognize meeting links without rewriting their paths or invitation parameters. */

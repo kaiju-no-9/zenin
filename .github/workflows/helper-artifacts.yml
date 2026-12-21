@@ -1,0 +1,19 @@
+name: Package macOS helper
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path native/ZeninHelper
+      - run: sh scripts/package-helper.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zenin-macos-helper
+          path: dist/helper-release/
+          if-no-files-found: error

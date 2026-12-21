@@ -31,7 +31,7 @@ func requestCalendarAccess() -> Never {
   dispatchMain()
 }
 
-private func isMeetingURL(_ url: URL) -> Bool {
+func isMeetingURL(_ url: URL) -> Bool {
   guard url.scheme?.lowercased() == "https", let host = url.host?.lowercased() else { return false }
   let path = url.path
   if (host == "zoom.us" || host.hasSuffix(".zoom.us")) && path.range(of: #"^/j/\d+/?$"#, options: .regularExpression) != nil { return true }

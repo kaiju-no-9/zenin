@@ -2,27 +2,103 @@
   "name": "zenin",
   "title": "Zenin",
   "description": "Prepare your Mac for meetings and safely restore your setup.",
-  "icon": "assets/extension-icon.png",
+  "icon": "extension-icon.png",
   "author": "zenin",
   "license": "MIT",
-  "platforms": ["macOS"],
-  "categories": ["Productivity", "System"],
-  "keywords": ["meeting", "audio", "microphone", "camera", "focus"],
-  "commands": [
-    { "name": "index", "title": "Zenin", "description": "Meeting dashboard and readiness diagnostics.", "mode": "view" },
-    { "name": "start-meeting", "title": "Start Meeting", "description": "Apply a meeting profile.", "mode": "view" },
-    { "name": "end-meeting", "title": "End Meeting", "description": "Safely restore your previous setup.", "mode": "view" },
-    { "name": "switch-audio", "title": "Switch Audio Device", "description": "Choose the default microphone or output.", "mode": "view" },
-    { "name": "manage-profiles", "title": "Manage Meeting Profiles", "description": "Create, edit, import and export profiles.", "mode": "view" },
-    { "name": "calendar", "title": "Upcoming Meetings", "description": "Browse meeting links with optional calendar access.", "mode": "view" },
-    { "name": "device-checks", "title": "Check Meeting Devices", "description": "Run a live microphone test or camera preview.", "mode": "view" }
+  "platforms": [
+    "macOS"
   ],
-  "engines": { "node": ">=22.14.0" },
-  "dependencies": { "@raycast/api": "^2.10.1" },
-  "devDependencies": { "@raycast/eslint-config": "^2.2.0", "@types/node": "^26.6.5", "@types/react": "^19.3.0", "eslint": "^10.13.0", "typescript": "^6.0.3" },
-  "scripts": { "build": "ray build", "dev": "ray develop", "lint": "ray lint", "build:helper": "bash scripts/build-helper.sh", "test": "node --experimental-strip-types --test tests/*.test.ts" },
+  "categories": [
+    "Productivity",
+    "System"
+  ],
+  "keywords": [
+    "meeting",
+    "audio",
+    "microphone",
+    "camera",
+    "focus"
+  ],
+  "commands": [
+    {
+      "name": "index",
+      "title": "Zenin",
+      "description": "Meeting dashboard and readiness diagnostics.",
+      "mode": "view"
+    },
+    {
+      "name": "start-meeting",
+      "title": "Start Meeting",
+      "description": "Apply a meeting profile.",
+      "mode": "view"
+    },
+    {
+      "name": "end-meeting",
+      "title": "End Meeting",
+      "description": "Safely restore your previous setup.",
+      "mode": "view"
+    },
+    {
+      "name": "switch-audio",
+      "title": "Switch Audio Device",
+      "description": "Choose the default microphone or output.",
+      "mode": "view"
+    },
+    {
+      "name": "manage-profiles",
+      "title": "Manage Meeting Profiles",
+      "description": "Create, edit, import and export profiles.",
+      "mode": "view"
+    },
+    {
+      "name": "calendar",
+      "title": "Upcoming Meetings",
+      "description": "Browse meeting links with optional calendar access.",
+      "mode": "view"
+    },
+    {
+      "name": "device-checks",
+      "title": "Check Meeting Devices",
+      "description": "Run a live microphone test or camera preview.",
+      "mode": "view"
+    }
+  ],
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.10.1"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "eslint": "^10.13.0",
+    "typescript": "^6.0.3"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "build:helper": "bash scripts/build-helper.sh",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "test:swift": "swift test --package-path native/ZeninHelper",
+    "package:helper": "sh scripts/package-helper.sh"
+  },
   "preferences": [
-    { "name": "helperPath", "type": "textfield", "required": false, "title": "Native helper path", "description": "Path to a locally built Zenin helper; see README." },
-    { "name": "endFocusShortcut", "type": "textfield", "required": false, "title": "End Focus Shortcut" }
+    {
+      "name": "helperPath",
+      "type": "textfield",
+      "required": false,
+      "title": "Native helper path",
+      "description": "Path to a locally built Zenin helper; see README."
+    },
+    {
+      "name": "endFocusShortcut",
+      "type": "textfield",
+      "required": false,
+      "title": "End Focus Shortcut"
+    }
   ]
 }

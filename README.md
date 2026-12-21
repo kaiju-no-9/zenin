@@ -13,7 +13,9 @@
   <samp>
     <a href="#features">features</a> &nbsp;•&nbsp;
     <a href="#getting-started">getting started</a> &nbsp;•&nbsp;
-    <a href="ZENIN.md">development notes</a>
+    <a href="ZENIN.md">development notes</a> &nbsp;•&nbsp;
+    <a href="docs/architecture.md">architecture</a> &nbsp;•&nbsp;
+    <a href="docs/releases.md">releases</a>
   </samp>
 </p>
 
@@ -90,6 +92,10 @@ Open **Upcoming Meetings** to enable calendar browsing. macOS may request full c
 Open **Check Meeting Devices** and choose a microphone test or camera preview. macOS requests access on first use. A separate visible window shows the live level or preview. Close that window to stop capture. Zenin does not save or transmit test media. Device access depends on macOS identifying the built helper correctly.
 
 Meeting link adapters recognize the supported providers' HTTPS join links and preserve their invitation parameters. Links open through macOS so the browser or installed meeting app can handle them. Zenin does not provide a universal mute control.
+
+## Development checks
+
+Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`, and `npm run test:swift` on macOS. See the [release guide](docs/releases.md) for helper packaging and the remaining hardware checks.
 
 ## ʟɪᴍɪᴛꜱ & ʀᴇᴄᴏᴠᴇʀʏ
 
