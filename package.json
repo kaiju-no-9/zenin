@@ -79,7 +79,7 @@
   "scripts": {
     "build": "ray build",
     "dev": "ray develop",
-    "lint": "ray lint",
+    "lint": "eslint src && prettier --check 'src/**/*.{ts,tsx}'",
     "build:helper": "bash scripts/build-helper.sh",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
