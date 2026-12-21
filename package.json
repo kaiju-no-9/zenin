@@ -3,7 +3,7 @@
   "title": "Zenin",
   "description": "Prepare your Mac for meetings and safely restore your setup.",
   "icon": "extension-icon.png",
-  "author": "zenin",
+  "author": "kaiju-no-9",
   "license": "MIT",
   "platforms": [
     "macOS"
@@ -98,7 +98,8 @@
       "name": "endFocusShortcut",
       "type": "textfield",
       "required": false,
-      "title": "End Focus Shortcut"
+      "title": "End Focus Shortcut",
+      "description": "Optional Shortcut to run when a meeting ends."
     }
   ]
 }
